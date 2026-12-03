@@ -29,6 +29,22 @@ the scores above count them right (`rescore3.py`; the test file itself was not c
   (2-bit: 27 to 30/30). On a CPU the MoE writes as fast as the 4B (3B active parameters).
 - On a CPU the time goes into writing (11-13 tokens/s), not reading: the prompt cache already works.
 
+## The market, December 2026
+
+New open models that announce strong web-agent scores, measured here the same way (`market.sh`, sidebar
+`20abb76`, three runs each; units = `heldout-units*.mjs`):
+
+| Model | File | Bench /30 | Agent /16 | heldout3 /12 (raw) | Units /8 | Units 2 /8 |
+|---|---|---|---|---|---|---|
+| Qwen3.6 35B-A3B UD-IQ2_M (ships) | 11.5 GB | 26, 29, 27 | 14, 16, 16 | 10, 11, 10 | 6, 5, 7 | 8, 8, 7 |
+| Agents-A1 (InternScience, 35B-A3B) i1-IQ2_M | 11.7 GB | 23, 22, 21 | 13, 10, 9 | 10, 10, 8 | 7, 4, 5 | 6, 7, 7 |
+| Hivey agent 4B (ft4, ships) | 2.7 GB | 27, 22, 24 | 16, 12, 13 | 9, 10, 9 | 4, 6, 4 | 2, 2, 3 |
+| Agents-A1-4B Q4_K_M | 2.7 GB | 22, 20, 21 | 11, 11, 10 | 9, 11, 8 | 5, 6, 7 | 5, 7, 5 |
+| LFM2.5-8B-A1B UD-Q4_K_M | 5.3 GB | 17, 15, 18 | 7, 8, 8 | 10, 7, 9 | 3, 4, 2 | 2, 1, 2 |
+
+Announced BrowseComp scores (Agents-A1 75.5, Agents-A1-4B 66.8) do not carry over to this browser's agent.
+Agents-A1-4B counts tariff units better than ft4, the one thing ft4 never learned.
+
 ## Not solved: what each price counts for
 
 Totals where the unit decides (« 7 € par location » counted once, not every day): on the 8 tasks of
