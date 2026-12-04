@@ -1,6 +1,7 @@
 """Conversations to training samples: for each answer of the model, exactly the prompt inference would
 send, and that answer. Rendered by the model's own chat template, without thinking, like the browser."""
 import json
+import os
 import re
 import random
 import sys
@@ -8,7 +9,7 @@ from pathlib import Path
 
 from transformers import AutoTokenizer
 
-BASE = 'base/Qwen3.5-4B'
+BASE = os.environ.get('BASE', 'base/Qwen3.5-4B')
 tok = AutoTokenizer.from_pretrained(BASE)
 
 

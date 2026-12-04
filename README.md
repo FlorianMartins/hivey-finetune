@@ -45,6 +45,29 @@ New open models that announce strong web-agent scores, measured here the same wa
 Announced BrowseComp scores (Agents-A1 75.5, Agents-A1-4B 66.8) do not carry over to this browser's agent.
 Agents-A1-4B counts tariff units better than ft4, the one thing ft4 never learned.
 
+## Real sites first (December 2026)
+
+The simulated benches call the agent directly. In the built browser, on real public sandbox sites
+(hivey-browser `tests/real_sites.py`, expected values read live), the agent 4B got **0 of 7**: every question
+started a web search, the agent acted in a tab of its own, and the page it was given was a former one. Fixed in
+the sidebar's code (PR #165): **6 of 7**, with no drop on the benches. No training moved anything as much.
+
+Measured beside it, three runs each (`variant.sh`, `vmeasure.sh`; hard = `hardbench.mjs`, 24 harder tasks):
+
+| Sidebar | 4B bench /30 | 4B agent /16 | 4B hard /24 | MoE bench /30 | MoE agent /16 | MoE hard /24 |
+|---|---|---|---|---|---|---|
+| main (`20abb76`) | 23, 24, 22 | 11, 12, 11 | 19, 20, 20 | 28, 28, 27 | 15, 15, 15 | 22, 21, 22 |
+| this-page fix (shipped) | 22, 27, 25 | 12, 16, 14 | 20, 21, 21 | 28, 28, 29 | 16, 16, 15 | 23, 23, 22 |
+| + figures checked in code (`grounding`) | 25, 26, 25 | 13, 16, 14 | 20, 17, 20 | 26, 28, 30 | 13, 15, 16 | 23, 22, 22 |
+| + notebook of helpers (`notebook`) | 22, 24, 25 | 13, 13, 14 | 20, 20, 17 | 29, 29, 30 | 15, 16, 16 | 22, 23, 23 |
+
+The figures check and the notebook (`gather`: 20 calls by the 4B) show no gain beyond the noise: not merged.
+The 4B misses the same three hard tasks every time: a two-hop question, a table to filter, a cart with a coupon.
+
+Also measured: Gemma 4 26B-A4B UD-IQ2_M (10 GB) bench 27, 29, 28, agent 15, 15, 15, heldout3 8, 8, 10: level with the
+shipped MoE on the bench, weaker on the final test. ft4's recipe on Agents-A1-4B (`gpu_chain.sh`): bench 23, 19, 21,
+agent 12, 10, 10: no better than its base, rejected.
+
 ## Not solved: what each price counts for
 
 Totals where the unit decides (« 7 € par location » counted once, not every day): on the 8 tasks of

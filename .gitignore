@@ -64,3 +64,15 @@
 !/ft8_gen.py
 !/market.sh
 !/scan_models.py
+!/hardbench.mjs
+!/hardbench_selfcheck.mjs
+!/hardbench_cpu.sh
+!/hb_fails.py
+!/variant.sh
+!/vmeasure.sh
+!/after_gpu.sh
+!/gpu_chain.sh
+!/summary.py
+!/vlook.py
+!/look_a1.py
+!/moe3_info.py
